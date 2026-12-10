@@ -76,7 +76,7 @@ O programa apresenta dois comportamentos distintos conforme o saldo disponível:
 ### ✅ Cenário A — Saque liberado
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/sangaletti35-ops/Estudos-Portugol/main/Estruturas%20condicionais%3A%20se%20e%20sen%C3%A3o/imagemA.png" alt="Cenário A: Saque Liberado" width="680"/>
+  <img src="imagemA.png" alt="Cenário A: Saque Liberado" width="680"/>
   <br/>
   <sub><i>Saldo suficiente — saque autorizado e novo saldo exibido</i></sub>
 </div>
@@ -86,7 +86,7 @@ O programa apresenta dois comportamentos distintos conforme o saldo disponível:
 ### ❌ Cenário B — Saque negado
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/sangaletti35-ops/Estudos-Portugol/main/Estruturas%20condicionais%3A%20se%20e%20sen%C3%A3o/imagemB.png" alt="Cenário B: Saque Negado" width="680"/>
+  <img src="imagemB.png" alt="Cenário B: Saque Negado" width="680"/>
   <br/>
   <sub><i>Saldo insuficiente — operação bloqueada com mensagem ao usuário</i></sub>
 </div>
@@ -96,7 +96,7 @@ O programa apresenta dois comportamentos distintos conforme o saldo disponível:
 ## 🗂️ Estrutura do Projeto
 
 ```
-📁 Estruturas condicionais: se e senão/
+📁 Estruturas condicionais - se e senão/
 ├── 📄 valor da conta, liberação de saque, saldo atual.por   # Código-fonte
 ├── 🖼️  imagemA.png    # Demonstração: saque liberado
 └── 🖼️  imagemB.png    # Demonstração: saque negado
@@ -119,7 +119,7 @@ O programa apresenta dois comportamentos distintos conforme o saldo disponível:
 
 1. Navegue até o arquivo no GitHub:
    ```
-   Estudos-Portugol → Estruturas condicionais: se e senão
+   Estudos-Portugol → Estruturas condicionais - se e senão
    → valor da conta, liberação de saque, saldo atual.por
    ```
 2. Clique em **Raw**
@@ -133,7 +133,7 @@ O programa apresenta dois comportamentos distintos conforme o saldo disponível:
 
 ```bash
 git clone https://github.com/sangaletti35-ops/Estudos-Portugol.git
-cd "Estudos-Portugol/Estruturas condicionais: se e senão"
+cd "Estudos-Portugol/Estruturas condicionais - se e senão"
 ```
 
 Abra o arquivo `.por` no Portugol Studio e execute com `F6`.
