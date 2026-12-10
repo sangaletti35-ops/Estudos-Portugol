@@ -9,6 +9,12 @@ Este repositório reúne alguns exercícios e projetos desenvolvidos na discipli
 
 Aqui você encontra implementações em **Portugol** (pseudocódigo em português) que exploram os principais conceitos de algoritmos e lógica de programação: estruturas condicionais, repetições, funções, fluxogramas e projetos práticos.
 
+## ⭐ Projeto em destaque: Help Desk v2 em Java
+
+O exercício [Sistema de Chamados de Suporte Técnico](programa%20de%20suporte%20t%C3%A9cnico/) ganhou uma **versão 2 em Java**, com arquitetura em camadas, login seguro, 85 testes automatizados e integração contínua no GitHub Actions.
+
+👉 **[helpdesk-java](helpdesk-java/)** — inclui a lista do que foi corrigido em relação à versão em Portugol e o teste que garante cada correção.
+
 ## Estrutura do Repositório
 
 Cada pasta possui seu próprio arquivo `README.md` com:
@@ -41,7 +47,7 @@ Sinta-se à vontade para explorar, dar sugestões ou entrar em contato!
 Quer discutir algum exercício, trocar ideias ou fazer uma parceria?  
 Fique à vontade para entrar em contato!
 
-📧 **Email:** [sangaletti34@gmail.com](mailto:mauricio.sangaletti@exemplo.com)
+📧 **Email:** [sangaletti34@gmail.com](mailto:sangaletti34@gmail.com)
 
 🌐 GitHub: [@sangaletti35-ops](https://github.com/sangaletti35-ops)
 

@@ -1,5 +1,7 @@
 # 🖥️ Sistema de Controlo de Chamados de Suporte Técnico
 
+> 🚀 **Esta é a versão 1, em Portugol.** A [versão 2, em Java](../helpdesk-java/), corrige as limitações desta versão (como o login que aceitava usuário **ou** senha, em vez de exigir os dois) e tem testes automatizados que garantem cada correção.
+
 <div align="center">
 
 <!-- BANNER PLACEHOLDER -->
