@@ -173,7 +173,7 @@ Após a instalação, abra o programa. Você verá uma janela com editor de cód
 
 **5. Execute o programa**
 
-- Clique no botão ▶️ **Executar** (ou pressione `F6`)
+- Clique no botão ▶️ **Executar**, o triângulo verde na barra à esquerda
 - No console que aparecer, informe os valores pedidos:
   - Altura do tanque (ex: `2.5`)
   - Largura do tanque (ex: `3.0`)

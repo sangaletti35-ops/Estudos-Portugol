@@ -2,7 +2,8 @@
 
 programa
 {
-	
+	inclua biblioteca Matematica
+
 	funcao inicio()
 	{
 		real valor_conta
@@ -12,10 +13,15 @@ programa
 		escreva("Informe o valor disponível na conta do cliente: ")
 		leia(valor_conta)
 
-		escreva("Qual o valor que o cliente quer sacar ? ")
+		escreva("Qual o valor que o cliente quer sacar? ")
 		leia(valor_saque)
 
-		se ( valor_conta < valor_saque) {
+		// sem este teste, um saque negativo era liberado e aumentava o saldo
+		se (valor_saque <= 0) {
+			
+			escreva("Saque não liberado: o valor do saque precisa ser maior que zero. ")
+			
+		} senao se (valor_conta < valor_saque) {
 			
 			escreva("Saque não liberado: valor da conta insuficiente. ")
 			
@@ -25,7 +31,8 @@ programa
 			
 			valor_atual = valor_conta - valor_saque
 	
-			escreva("Valor atual da conta do cliente é: R$" + valor_atual) 
+			// arredonda para não mostrar resultados como 0.10000000000002274 (1000 - 999.9)
+			escreva("Valor atual da conta do cliente é: R$ " + Matematica.arredondar(valor_atual, 2))
 			
 		}
 	}

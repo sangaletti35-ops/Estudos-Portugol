@@ -1,0 +1,11 @@
+# Saída do build (gerada pelo Maven)
+target/
+
+# Arquivos de IDE
+.idea/
+*.iml
+.vscode/
+nbproject/private/
+.settings/
+.project
+.classpath

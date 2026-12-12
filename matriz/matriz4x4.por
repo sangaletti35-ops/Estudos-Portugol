@@ -23,7 +23,7 @@ programa
 		escreva("BOA DIVERSÃO!\n\n")
 		para (inteiro linha = 0; linha < 4; linha++) {
 			para (inteiro coluna = 0; coluna < 4; coluna++) {
-				escreva("Informe o", contador, "º número para preencher a matriz matriz: \n")
+				escreva("Informe o ", contador, "º número para preencher a matriz: \n")
 				leia(numeros1[linha][coluna])
 				contador = contador + 1
 				limpa()
@@ -65,9 +65,9 @@ programa
 						soma_total_quadrados = soma_total_quadrados + quadrado_matrizes_primeira_coluna[linha][coluna]
 						escreva("Quadrado da linha ", linha, ": ", quadrado_matrizes_primeira_coluna[linha][coluna], "\n")
 				}
-				escreva("\n")
-				escreva("\nSOMA TOTAL: [ ", soma_total_quadrados, " ] \n")
 		}
+		// a soma total aparece uma vez, depois do laço (antes aparecia a cada linha)
+		escreva("\nSOMA TOTAL: [ ", soma_total_quadrados, " ] \n")
 		escreva("Pressione qualquer tecla para voltar ao menu principal.")
 		leia(opcao_tecla)
 		pare
@@ -79,10 +79,11 @@ programa
 					para (inteiro coluna = 0; coluna < 4; coluna++) {
 						escreva("Elemento da terceira linha: ", numeros1[2][coluna], "\n")
 						soma_terceira_linha = soma_terceira_linha + numeros1[linha][coluna]
-						escreva("\nSOMA TOTAL: [ ", soma_terceira_linha, " ] \n")
+						// soma acumulada até aqui, para mostrar o raciocínio do laço
+						escreva("Soma parcial: [ ", soma_terceira_linha, " ] \n\n")
 				}
-				escreva("\n")
 		}
+		escreva("SOMA TOTAL: [ ", soma_terceira_linha, " ] \n")
 		escreva("Pressione qualquer tecla para voltar ao menu principal.")
 		leia(opcao_tecla)
 		pare
@@ -94,36 +95,37 @@ programa
 					para (inteiro coluna = 0; coluna < 4; coluna++) {
 					se (numeros1[linha][coluna] % 2 != 0) {
                 			acumulador++
-                			escreva("[ ", numeros1[linha][coluna], " ] \n ")
+                			escreva("[ ", numeros1[linha][coluna], " ] \n")
            			 }
 						
 				}
 		}
-		escreva(" O total de números ímpares encontrados: [ ", acumulador, " ]\n")
+		escreva("\nO total de números ímpares encontrados: [ ", acumulador, " ]\n")
 		escreva("Pressione qualquer tecla para voltar ao menu principal.")
 		leia(opcao_tecla)
 		pare
 
 		caso 5:
-			inteiro soma_pares = 0
-			escreva("*** ´NÚMEROS PARES E SOMA DOS VALORES PARES NA MATRIZ *** \n")
+			// "posições de índice par": linha e coluna pares ([0][0], [0][2], [2][0] e [2][2]).
+			// Antes eram somados os VALORES pares, o que o enunciado não pede
+			inteiro soma_indices_pares = 0
+			escreva("*** SOMA DOS VALORES NAS POSIÇÕES DE ÍNDICE PAR (LINHA E COLUNA PARES) *** \n")
 			para (inteiro linha = 0; linha < 4; linha++) {
-					para (inteiro coluna = 0; coluna < 4; coluna++) {
-					se (numeros1[linha][coluna] % 2 == 0) {
-                			escreva("[ ", numeros1[linha][coluna], " ] \t\n ")
-                			soma_pares = soma_pares + numeros1[linha][coluna]
-           			 }
-						
+				para (inteiro coluna = 0; coluna < 4; coluna++) {
+					se (linha % 2 == 0 e coluna % 2 == 0) {
+						escreva("Posição [", linha, "][", coluna, "]: ", numeros1[linha][coluna], "\n")
+						soma_indices_pares = soma_indices_pares + numeros1[linha][coluna]
+					}
 				}
-		}
-		escreva(" A soma total dos números pares encontrados na matriz é de : [ ", soma_pares, " ]\n")
+			}
+			escreva("\nSOMA TOTAL: [ ", soma_indices_pares, " ] \n")
 		escreva("Pressione qualquer tecla para voltar ao menu principal.")
 		leia(opcao_tecla)
 		pare
 
 		caso 6:
 			logico houve_substituicao = falso
-			escreva("*** ´SUBSTITUIÇÃO DE NÚMEROS NEGATIVOS POR ZERO *** \n")
+			escreva("*** SUBSTITUIÇÃO DE NÚMEROS NEGATIVOS POR ZERO *** \n")
 			para (inteiro linha = 0; linha < 4; linha++) {
 					para (inteiro coluna = 0; coluna < 4; coluna++) {
 					se (numeros1[linha][coluna] < 0) {
@@ -149,7 +151,7 @@ programa
 		
 		
 		caso contrario:
-		escreva("Opção inválida. Digite uma das opções presentes no menu principal.")
+		escreva("Opção inválida. Digite uma das opções presentes no menu principal.\n")
 		escreva("Pressione qualquer tecla para voltar ao menu principal.")
 		leia(opcao_tecla)
 	   }
