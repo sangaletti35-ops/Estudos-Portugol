@@ -7,7 +7,6 @@ programa
 	{
 		cadeia codigo_acesso
 		cadeia nome
-		inteiro opcao
 		cadeia problema_descricao
 		inteiro prioridade_baixa = 0
 		inteiro prioridade_media = 0
@@ -17,140 +16,171 @@ programa
 		inteiro chamada_software = 0
 		inteiro chamada_rede = 0
 		cadeia pausa
+		// o login libera o menu só com usuário E senha corretos, em até 3 tentativas
+		logico acesso_liberado = falso
+		inteiro tentativas = 0
+		inteiro maximo_tentativas = 3
 		
-	faca {
-						
-		escreva("Insira o usuário: ")
-		leia(nome)
+		faca {
+			escreva("Insira o usuário: ")
+			leia(nome)
 
-		limpa()
+			limpa()
 
-		escreva ("Insira a senha: ")
-		leia(codigo_acesso)
+			escreva("Insira a senha: ")
+			leia(codigo_acesso)
 
-		se (codigo_acesso == "suporte123" ou nome == "admin") {
-			escreva("Acesso permitido \n ")
-		} senao {
-			escreva("Usuário ou Senha inválida. Acesso negado. \n")
-			escreva("Tente novamente. \n")
+			// limpa antes da mensagem, para ela continuar visível
+			limpa()
 
-		}
+			tentativas++
 
-		limpa()
-		
-		} enquanto (codigo_acesso != "suporte123" e nome != "admin")
-
-		 cadeia teste1 = "123"
-		 inteiro opcao_desejada
-		 
-		 faca {
-		 	
-		 escreva("Menu principal \n")
-		 escreva("Opções disponíveis: \n")
-		 escreva("[1] Registrar novo chamado \n")
-		 escreva("[2] Visualizar resumo dos chamados \n")
-		 escreva("[3] Encerrar sistema \n")
-		 escreva("Digite a opção desejada \n")
-		 leia (opcao_desejada)
-
-		 limpa()
-		 
-		 inteiro tipo_chamada
-		 inteiro nivel_prioridade
-		 cadeia chamado = "s"
-		 
-		 escolha (opcao_desejada) {
-		 	caso 1:
-
-			faca {
-
-		 	escreva("Faça uma breve descrição do problema ")
-		 	leia (problema_descricao)
-
-		 	limpa()
-
-		 	escreva("Tipos de chamadas \n")
-		 	escreva("[1] Hardware \n")
-		 	escreva("[2] Software \n")
-		 	escreva("[3] Rede \n")
-		 	escreva("Qual o tipo de chamada desejada? ")
-		 	leia(tipo_chamada)
-
-		 	total_chamados++
-
-		 	se (tipo_chamada == 1) {
-		 		chamada_hardware++
-		 	} senao se (tipo_chamada == 2) {
-		 		chamada_software++
-		 	} senao {
-		 		chamada_rede++
-		 	}
-
-		 	limpa()
-
-		 	escreva("Níveis de prioridade \n ")
-		 	escreva("[1] Baixa \n ")
-		 	escreva("[2] Média \n ")
-		 	escreva("[3] Alta \n ")
-		 	escreva("Qual o nível de prioridade? ")
-		 	leia(nivel_prioridade)
-
-		 	se (nivel_prioridade == 1) {
-		 		prioridade_baixa++
-		 	} senao se (nivel_prioridade == 2) {
-		 		prioridade_media++
-		 	} senao {
-		 		prioridade_alta++
-		 	}
-
-		 	limpa ()
-
-		 	escreva ("Deseja registrar outro chamado? (s/n) ")
-		 	leia (chamado)
-
-		 	limpa()
-		 		
-		 	} enquanto (chamado == "s" ou chamado == "S")
-		 	pare
-	
-		 	caso 2:
-		 		escreva ("Houve um total de : ", total_chamados, " chamada(s). \n")
-		 		escreva ("Houve um total de : ", prioridade_baixa, " prioridade baixa. \n")
-		 		escreva ("Houve um total de : ", prioridade_media, " prioridade média. \n")
-		 		escreva ("Houve um total de : ", prioridade_alta, " prioridade alta. \n")
-		 		escreva ("Houve um total de : ", chamada_hardware, " chamada de hardware. \n")
-		 		escreva ("Houve um total de : ", chamada_software, " chamada de software. \n")
-		 		escreva ("Houve um total de : ", chamada_rede, " chamada de rede. \n")
-
-				se (prioridade_alta >= 1) {
-					escreva("Existem chamados críticos que exigem atenção imediata!")
-				} senao se ( prioridade_media >= 1 ) {
-					escreva("Existem chamados de prioridade média em andamento!")
+			// antes era "ou": o usuário admin entrava com qualquer senha,
+			// e a senha suporte123 entrava com qualquer usuário
+			se (nome == "admin" e codigo_acesso == "suporte123") {
+				acesso_liberado = verdadeiro
+				escreva("Acesso permitido \n")
+			} senao {
+				escreva("Usuário ou Senha inválida. Acesso negado. \n")
+				se (tentativas < maximo_tentativas) {
+					escreva("Tente novamente. Tentativas restantes: ", maximo_tentativas - tentativas, "\n")
 				} senao {
-					escreva("Somente chamados de baixa prioridade registrados.")
+					escreva("Limite de ", maximo_tentativas, " tentativas atingido. Sistema encerrado. \n")
 				}
+			}
+		} enquanto (nao acesso_liberado e tentativas < maximo_tentativas)
 
-				escreva ("Digite qualquer tecla e pressione ENTER para voltar ao menu...! \n")
-				leia(pausa)
+		inteiro opcao_desejada = 0
 
-				limpa()
-				
-		 		pare
-		 		
-		 	caso 3:
-				escreva(" Encerrando o sistema!")
-		 		pare
+		// sem login válido, o menu não aparece
+		enquanto (acesso_liberado e opcao_desejada != 3) {
 
-		 	caso contrario:
-		 		escreva("Opção inválida! \n")
-		 		escreva ("Digite uma opção válida...! \n")
-		 		escreva ("Digite qualquer tecla e pressione ENTER para voltar ao menu...! \n")
-				leia(pausa)
+			escreva("Menu principal \n")
+			escreva("Opções disponíveis: \n")
+			escreva("[1] Registrar novo chamado \n")
+			escreva("[2] Visualizar resumo dos chamados \n")
+			escreva("[3] Encerrar sistema \n")
+			escreva("Digite a opção desejada \n")
+			leia(opcao_desejada)
 
-				limpa()
-		 }
-		 
-	    } enquanto (opcao_desejada != 3)
+			limpa()
+
+			inteiro tipo_chamada
+			inteiro nivel_prioridade
+			cadeia chamado = "s"
+
+			escolha (opcao_desejada) {
+				caso 1:
+
+				faca {
+
+					escreva("Faça uma breve descrição do problema ")
+					leia(problema_descricao)
+
+					limpa()
+
+					// repete a pergunta até o tipo ser 1, 2 ou 3
+					// (antes qualquer outro número era contado como Rede)
+					faca {
+						escreva("Tipos de chamadas \n")
+						escreva("[1] Hardware \n")
+						escreva("[2] Software \n")
+						escreva("[3] Rede \n")
+						escreva("Qual o tipo de chamada desejada? ")
+						leia(tipo_chamada)
+
+						limpa()
+
+						se (tipo_chamada < 1 ou tipo_chamada > 3) {
+							escreva("Tipo inválido! Digite 1, 2 ou 3. \n")
+						}
+					} enquanto (tipo_chamada < 1 ou tipo_chamada > 3)
+
+					// o mesmo para a prioridade (antes o número inválido virava Alta)
+					faca {
+						escreva("Níveis de prioridade \n")
+						escreva("[1] Baixa \n")
+						escreva("[2] Média \n")
+						escreva("[3] Alta \n")
+						escreva("Qual o nível de prioridade? ")
+						leia(nivel_prioridade)
+
+						limpa()
+
+						se (nivel_prioridade < 1 ou nivel_prioridade > 3) {
+							escreva("Prioridade inválida! Digite 1, 2 ou 3. \n")
+						}
+					} enquanto (nivel_prioridade < 1 ou nivel_prioridade > 3)
+
+					total_chamados++
+
+					se (tipo_chamada == 1) {
+						chamada_hardware++
+					} senao se (tipo_chamada == 2) {
+						chamada_software++
+					} senao {
+						chamada_rede++
+					}
+
+					se (nivel_prioridade == 1) {
+						prioridade_baixa++
+					} senao se (nivel_prioridade == 2) {
+						prioridade_media++
+					} senao {
+						prioridade_alta++
+					}
+
+					// a descrição aparece na confirmação (antes era lida e descartada)
+					escreva("Chamado nº ", total_chamados, " registrado: ", problema_descricao, "\n")
+
+					escreva("Deseja registrar outro chamado? (s/n) ")
+					leia(chamado)
+
+					limpa()
+
+				} enquanto (chamado == "s" ou chamado == "S")
+				pare
+
+				caso 2:
+					escreva("Houve um total de : ", total_chamados, " chamada(s). \n")
+					escreva("Houve um total de : ", prioridade_baixa, " prioridade baixa. \n")
+					escreva("Houve um total de : ", prioridade_media, " prioridade média. \n")
+					escreva("Houve um total de : ", prioridade_alta, " prioridade alta. \n")
+					escreva("Houve um total de : ", chamada_hardware, " chamada de hardware. \n")
+					escreva("Houve um total de : ", chamada_software, " chamada de software. \n")
+					escreva("Houve um total de : ", chamada_rede, " chamada de rede. \n")
+
+					// sem chamados, antes aparecia "Somente chamados de baixa prioridade"
+					se (total_chamados == 0) {
+						escreva("Nenhum chamado registrado até agora. \n")
+					} senao se (prioridade_alta >= 1) {
+						escreva("Existem chamados críticos que exigem atenção imediata! \n")
+					} senao se (prioridade_media >= 1) {
+						escreva("Existem chamados de prioridade média em andamento! \n")
+					} senao {
+						escreva("Somente chamados de baixa prioridade registrados. \n")
+					}
+
+					escreva("Digite qualquer tecla e pressione ENTER para voltar ao menu...! \n")
+					leia(pausa)
+
+					limpa()
+
+					pare
+
+				caso 3:
+					escreva("Encerrando o sistema! \n")
+					pare
+
+				caso contrario:
+					escreva("Opção inválida! \n")
+					escreva("Digite uma opção válida...! \n")
+					escreva("Digite qualquer tecla e pressione ENTER para voltar ao menu...! \n")
+					leia(pausa)
+
+					limpa()
+			}
+		}
 	}
 }
 /* $$$ Portugol Studio $$$ 

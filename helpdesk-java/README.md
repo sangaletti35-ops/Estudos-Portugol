@@ -20,20 +20,20 @@ A **versão 1** deste sistema foi escrita em Portugol, no 1º semestre do curso 
 
 Revisitando o código, foram encontrados problemas reais — inclusive um de segurança. A **versão 2** resolve cada um deles e, para cada correção, existe um **teste automatizado** que impede o erro de voltar.
 
-> A v1 continua no repositório, sem alterações, como registro da evolução.
+> Depois, a v1 também recebeu as correções que cabiam no Portugol (login com `e` e limite de tentativas, validação de tipo e prioridade, resumo sem chamados). Os links da tabela abaixo apontam para o código **original**, antes dessa revisão.
 
 ---
 
 ## 🔍 Do Portugol ao Java: o que foi corrigido
 
-| Problema na v1 ([`suporte_tecnico.por`](../programa%20de%20suporte%20t%C3%A9cnico/suporte_tecnico.por)) | Como a v2 resolve | Teste que garante |
+| Problema na v1 original ([`suporte_tecnico.por`](https://github.com/sangaletti35-ops/Estudos-Portugol/blob/c738d07d950983d72e997fb6f8a6ac18f4cf5b5d/programa%20de%20suporte%20t%C3%A9cnico/suporte_tecnico.por)) | Como a v2 resolve | Teste que garante |
 |---|---|---|
-| 🔴 O login usava **`ou`**: o usuário `admin` entrava com **qualquer** senha ([linha 31](../programa%20de%20suporte%20t%C3%A9cnico/suporte_tecnico.por#L31)) | Exige usuário **e** senha | `AutenticadorTest` › *usuário certo com senha errada NÃO entra* |
+| 🔴 O login usava **`ou`**: o usuário `admin` entrava com **qualquer** senha ([linha 31](https://github.com/sangaletti35-ops/Estudos-Portugol/blob/c738d07d950983d72e997fb6f8a6ac18f4cf5b5d/programa%20de%20suporte%20t%C3%A9cnico/suporte_tecnico.por#L31)) | Exige usuário **e** senha | `AutenticadorTest` › *usuário certo com senha errada NÃO entra* |
 | Tentativas de login infinitas (convite a "chutar" senhas) | A conta é bloqueada na 3ª falha seguida | `AutenticadorTest` › *bloqueia na 3ª falha seguida* |
 | A senha `suporte123` ficava escrita no código-fonte | Só o **hash PBKDF2 com salt** é guardado; a senha vem de variável de ambiente ou é sorteada | `HashDeSenhaTest`, `GeradorDeSenhaTest` |
-| Tipo inválido (ex.: `9`) era contado como **Rede**; prioridade inválida, como **Alta** ([linhas 85 e 102](../programa%20de%20suporte%20t%C3%A9cnico/suporte_tecnico.por#L85)) | O menu recusa e pergunta de novo | `ConsoleAppTest` › *tipo de chamado inválido é recusado* |
-| A descrição do problema era lida e **descartada** ([linha 68](../programa%20de%20suporte%20t%C3%A9cnico/suporte_tecnico.por#L68)) | Cada chamado guarda descrição, categoria, prioridade e datas | `ServicoDeChamadosTest` › *guarda descrição, categoria...* |
-| Com **zero** chamados, o resumo dizia *"Somente chamados de baixa prioridade"* ([linha 130](../programa%20de%20suporte%20t%C3%A9cnico/suporte_tecnico.por#L130)) | Caso próprio: *"Nenhum chamado pendente"* | `ResumoTest` › *sem chamados* |
+| Tipo inválido (ex.: `9`) era contado como **Rede**; prioridade inválida, como **Alta** ([linhas 85](https://github.com/sangaletti35-ops/Estudos-Portugol/blob/c738d07d950983d72e997fb6f8a6ac18f4cf5b5d/programa%20de%20suporte%20t%C3%A9cnico/suporte_tecnico.por#L85) e [102](https://github.com/sangaletti35-ops/Estudos-Portugol/blob/c738d07d950983d72e997fb6f8a6ac18f4cf5b5d/programa%20de%20suporte%20t%C3%A9cnico/suporte_tecnico.por#L102)) | O menu recusa e pergunta de novo | `ConsoleAppTest` › *tipo de chamado inválido é recusado* |
+| A descrição do problema era lida e **descartada** ([linha 68](https://github.com/sangaletti35-ops/Estudos-Portugol/blob/c738d07d950983d72e997fb6f8a6ac18f4cf5b5d/programa%20de%20suporte%20t%C3%A9cnico/suporte_tecnico.por#L68)) | Cada chamado guarda descrição, categoria, prioridade e datas | `ServicoDeChamadosTest` › *guarda descrição, categoria...* |
+| Com **zero** chamados, o resumo dizia *"Somente chamados de baixa prioridade"* ([linha 130](https://github.com/sangaletti35-ops/Estudos-Portugol/blob/c738d07d950983d72e997fb6f8a6ac18f4cf5b5d/programa%20de%20suporte%20t%C3%A9cnico/suporte_tecnico.por#L130)) | Caso próprio: *"Nenhum chamado pendente"* | `ResumoTest` › *sem chamados* |
 | Alertava sobre chamados "pendentes", mas não havia como resolvê-los | Fila de atendimento por prioridade + opção de resolver | `ServicoDeChamadosTest` › *prioridade mais alta vem primeiro* |
 
 ---
