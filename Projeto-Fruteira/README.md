@@ -36,11 +36,13 @@ Com este projeto, foram praticados os seguintes conceitos fundamentais:
 
 | Conceito | Aplicação no código |
 |---|---|
-| 📥 Entrada de dados | `leia()` para capturar produto, unidade e valor |
+| 📥 Entrada de dados | `leia()` para capturar produto, quantidade, preço unitário e valor pago |
 | 📤 Saída de dados | `escreva()` para exibir total e troco |
 | 🔢 Tipos de variáveis | `real`, `inteiro`, `cadeia` |
 | ➗ Operações aritméticas | Multiplicação e subtração para cálculo |
 | 📚 Biblioteca padrão | `Matematica.arredondar()` para casas decimais |
+| 🔁 Laço de repetição | `enquanto` para perguntar de novo quando a quantidade, o preço ou o valor pago não fazem sentido |
+| ⚖️ Operadores relacionais | `<` e `<=` nas validações |
 | 🧩 Estrutura de funções | `funcao inicio()` como ponto de entrada |
 
 ---
@@ -54,6 +56,8 @@ Veja abaixo o programa em execução:
   <br/>
   <sub><i>Sistema de Caixa em execução no Portugol Studio</i></sub>
 </div>
+
+> A captura mostra uma versão com as variáveis `precoUnitario` e `valorPago`, mas o arquivo do repositório ainda usava a mesma variável `valor` para o preço e para o valor pago. O código agora segue a versão da captura e ganhou as validações descritas em **🛠️ O que foi corrigido**.
 
 ---
 
@@ -91,7 +95,7 @@ O Portugol Studio é o ambiente oficial para executar arquivos `.por`. É gratui
 3. Use `Ctrl + S` para salvar o arquivo como `sistema_caixa.por`
 4. Abra o **Portugol Studio**
 5. Vá em **Arquivo → Abrir** e selecione o arquivo salvo
-6. Clique no botão ▶ **Executar** (ou pressione `F6`)
+6. Clique no botão ▶ **Executar**, o triângulo verde na barra à esquerda
 
 ---
 
@@ -109,24 +113,41 @@ git clone https://github.com/sangaletti35-ops/Estudos-Portugol.git
 cd Estudos-Portugol/Projeto-Fruteira
 ```
 
-Depois abra o arquivo `sistema_caixa.por` no Portugol Studio e execute com `F6`.
+Depois abra o arquivo `sistema_caixa.por` no Portugol Studio e clique no botão ▶ **Executar**.
 
 ---
 
 ### O que esperar ao executar
 
-O programa vai pedir as seguintes informações:
+O programa pede o produto, a quantidade, o preço por unidade e o valor entregue pelo cliente. No exemplo abaixo, o que vem depois de cada pergunta foi digitado; o primeiro pagamento não cobre a compra, e o programa pede outro valor:
 
 ```
-Qual produto o cliente adquiriu?  → Ex: Maçã
-Quantas unidades o cliente comprou? → Ex: 3
-Qual o valor por unidade?  → Ex: 2.50
-O valor total das compras será de: R$ 7.50
-
-Qual o valor entregue pelo cliente? → Ex: 10.00
-O troco do cliente deverá ser de: R$ 2.50
+Qual produto o cliente adquiriu? pastel
+Quantas unidades o cliente comprou? 2
+Qual o preço pago por unidade? R$ 7.54
+O valor total das compras será de: R$ 15.08
+Qual o valor entregue pelo cliente? R$ 10
+Valor insuficiente: faltam R$ 5.08. Qual o valor entregue pelo cliente? R$ 20
+O troco do cliente deverá ser de: R$ 4.92
 Volte sempre e deguste nossas delícias!
 ```
+
+> Use ponto como separador decimal (`7.54`), como na captura de tela.
+
+---
+
+## 🛠️ O que foi corrigido
+
+Uma revisão do código encontrou um caso em que o troco saía negativo. A versão original continua disponível [neste link](https://github.com/sangaletti35-ops/Estudos-Portugol/blob/c738d07d950983d72e997fb6f8a6ac18f4cf5b5d/Projeto-Fruteira/sistema_caixa.por).
+
+| Onde | Antes | Agora |
+|---|---|---|
+| Troco | Um pagamento menor que o total gerava troco negativo: R$ 10 numa compra de R$ 15.08 dava `R$-5.08` | O programa avisa quanto falta e pergunta o valor de novo. O total é arredondado para centavos antes da comparação, então pagar o valor exato dá troco zero |
+| Quantidade e preço | Zero e números negativos eram aceitos | A pergunta se repete até a resposta fazer sentido |
+| Variáveis | A mesma variável `valor` guardava o preço e depois o valor pago | `precoUnitario` e `valorPago`, como na captura de tela |
+| Texto | Faltava o espaço depois de "R$" na linha do troco | Corrigido |
+
+> ⚠️ As correções foram revisadas linha a linha, mas é bom executar o programa no Portugol Studio para confirmar: o arquivo não foi executado depois da revisão.
 
 ---
 
