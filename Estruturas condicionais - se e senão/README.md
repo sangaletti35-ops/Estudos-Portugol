@@ -42,17 +42,21 @@ se (condição) {
 }
 ```
 
-Neste projeto, a condição verificada é:
+Neste projeto, as condições verificadas são:
 
 ```portugol
-se (valor_conta < valor_saque) {
-    escreva("Saque não liberado: valor da conta insuficiente.")
+se (valor_saque <= 0) {
+    escreva("Saque não liberado: o valor do saque precisa ser maior que zero. ")
+} senao se (valor_conta < valor_saque) {
+    escreva("Saque não liberado: valor da conta insuficiente. ")
 } senao {
-    escreva("Valor do saque liberado")
+    escreva("Valor do saque liberado " + "\n")
     valor_atual = valor_conta - valor_saque
-    escreva("Valor atual da conta do cliente é: R$" + valor_atual)
+    escreva("Valor atual da conta do cliente é: R$ " + Matematica.arredondar(valor_atual, 2))
 }
 ```
+
+O `senao se` só é avaliado quando o `se` anterior é falso: primeiro o programa recusa saques zerados ou negativos, depois confere o saldo.
 
 ---
 
@@ -61,22 +65,24 @@ se (valor_conta < valor_saque) {
 | Conceito | Aplicação no código |
 |---|---|
 | 🔀 Estrutura `se / senão` | Decisão sobre liberação do saque |
+| 🪜 `senao se` | O saldo só é comparado depois de o valor do saque ser validado |
 | 📥 Entrada de dados | `leia()` para saldo e valor do saque |
 | 📤 Saída de dados | `escreva()` para mensagens ao usuário |
 | 🔢 Variáveis do tipo `real` | `valor_conta`, `valor_saque`, `valor_atual` |
 | ➖ Operação aritmética | Subtração para calcular saldo pós-saque |
-| ⚖️ Operador relacional | `<` para comparar saldo e saque |
+| ⚖️ Operadores relacionais | `<=` para recusar saque zerado ou negativo e `<` para comparar saldo e saque |
+| 📚 Biblioteca `Matematica` | `arredondar()` para mostrar o saldo com até duas casas decimais |
 
 ---
 
 ## 🖥️ Demonstração
 
-O programa apresenta dois comportamentos distintos conforme o saldo disponível:
+O programa apresenta três comportamentos distintos, conforme o valor do saque e o saldo disponível. As capturas são da versão anterior às correções, em que o saldo aparecia sem espaço depois de "R$" (`R$107.0`).
 
 ### ✅ Cenário A — Saque liberado
 
 <div align="center">
-  <img src="imagemA.png" alt="Cenário A: Saque Liberado" width="680"/>
+  <img src="imagemB.png" alt="Cenário A: Saque Liberado" width="680"/>
   <br/>
   <sub><i>Saldo suficiente — saque autorizado e novo saldo exibido</i></sub>
 </div>
@@ -86,10 +92,22 @@ O programa apresenta dois comportamentos distintos conforme o saldo disponível:
 ### ❌ Cenário B — Saque negado
 
 <div align="center">
-  <img src="imagemB.png" alt="Cenário B: Saque Negado" width="680"/>
+  <img src="imagemA.png" alt="Cenário B: Saque Negado" width="680"/>
   <br/>
   <sub><i>Saldo insuficiente — operação bloqueada com mensagem ao usuário</i></sub>
 </div>
+
+<br/>
+
+### 🚫 Cenário C — Valor de saque inválido
+
+```
+Informe o valor disponível na conta do cliente: 1000
+Qual o valor que o cliente quer sacar? -200
+Saque não liberado: o valor do saque precisa ser maior que zero.
+```
+
+Antes da correção, esse saque era liberado e o saldo exibido subia para `R$1200.0`.
 
 ---
 
@@ -98,8 +116,8 @@ O programa apresenta dois comportamentos distintos conforme o saldo disponível:
 ```
 📁 Estruturas condicionais - se e senão/
 ├── 📄 valor da conta, liberação de saque, saldo atual.por   # Código-fonte
-├── 🖼️  imagemA.png    # Demonstração: saque liberado
-└── 🖼️  imagemB.png    # Demonstração: saque negado
+├── 🖼️  imagemA.png    # Demonstração: saque negado
+└── 🖼️  imagemB.png    # Demonstração: saque liberado
 ```
 
 ---
@@ -125,7 +143,7 @@ O programa apresenta dois comportamentos distintos conforme o saldo disponível:
 2. Clique em **Raw**
 3. Salve com `Ctrl + S` mantendo a extensão `.por`
 4. Abra no **Portugol Studio → Arquivo → Abrir**
-5. Execute com ▶ ou `F6`
+5. Execute com o botão ▶, o triângulo verde na barra à esquerda
 
 ---
 
@@ -136,7 +154,7 @@ git clone https://github.com/sangaletti35-ops/Estudos-Portugol.git
 cd "Estudos-Portugol/Estruturas condicionais - se e senão"
 ```
 
-Abra o arquivo `.por` no Portugol Studio e execute com `F6`.
+Abra o arquivo `.por` no Portugol Studio e clique no botão ▶ para executar.
 
 ---
 
@@ -146,7 +164,6 @@ Abra o arquivo `.por` no Portugol Studio e execute com `F6`.
 ```
 Informe o valor disponível na conta do cliente: 1500.00
 Qual o valor que o cliente quer sacar? 300.00
-
 Valor do saque liberado
 Valor atual da conta do cliente é: R$ 1200.0
 ```
@@ -155,11 +172,25 @@ Valor atual da conta do cliente é: R$ 1200.0
 ```
 Informe o valor disponível na conta do cliente: 200.00
 Qual o valor que o cliente quer sacar? 500.00
-
 Saque não liberado: valor da conta insuficiente.
 ```
 
+---
 
+## 🛠️ O que foi corrigido
+
+Uma revisão do código encontrou um saque que aumentava o saldo. A versão original continua disponível [neste link](https://github.com/sangaletti35-ops/Estudos-Portugol/blob/c738d07d950983d72e997fb6f8a6ac18f4cf5b5d/Estruturas%20condicionais%3A%20se%20e%20sen%C3%A3o/valor%20da%20conta%2C%20libera%C3%A7%C3%A3o%20de%20saque%2C%20saldo%20atual.por).
+
+| Onde | Antes | Agora |
+|---|---|---|
+| Saque negativo | Com saldo de R$ 1000 e saque de -200, o saque era liberado e o saldo ia para `R$1200.0` | Saque zerado ou negativo não é liberado |
+| Saldo exibido | Contas como 1000 - 999.9 apareciam como `R$0.10000000000002274` | O saldo é arredondado para duas casas: `R$ 0.1` |
+| Textos | Faltava o espaço depois de "R$", e sobrava um espaço antes do "?" na pergunta do saque | Corrigidos |
+| README | As legendas das capturas estavam trocadas: a imagem do saque liberado mostrava o saque negado | Cada captura está no cenário certo |
+
+> ⚠️ As correções foram revisadas linha a linha, mas é bom executar o programa no Portugol Studio para confirmar: o arquivo não foi executado depois da revisão.
+
+---
 
 ## 👤 Autor
 
