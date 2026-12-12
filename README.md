@@ -23,18 +23,37 @@ Cada pasta possui seu próprio arquivo `README.md` com:
 - Fluxograma (quando aplicável)
 - Instruções de execução
 
+## 📂 Projetos
+
+| Projeto | O que faz | Conceitos |
+|---|---|---|
+| [Cálculo de Volume](c%C3%A1lculo%20de%20volume/) | Calcula a água necessária para encher um tanque retangular | Variáveis, operações aritméticas |
+| 🛠️ [Sistema de Caixa — Fruteira](Projeto-Fruteira/) | Calcula o total da compra e o troco | Entrada e saída, `enquanto`, biblioteca `Matematica` |
+| 🛠️ [Sistema de Saque Bancário](Estruturas%20condicionais%20-%20se%20e%20sen%C3%A3o/) | Libera ou nega um saque conforme o saldo | `se` / `senao se` / `senao` |
+| 🛠️ [Localizador de Regiões do Brasil](regi%C3%A3o%20geogr%C3%A1fica%20do%20Brasil/) | Informa a região a partir da sigla ou do nome do estado | Condicionais encadeadas, biblioteca `Texto` |
+| [Doce Sabor — PDV](estrutura%20escolha_caso%20e%20se_sen%C3%A3o/) | Ponto de venda de bolachas com desconto por quantidade | `escolha` / `caso`, `se` / `senao` |
+| [Placar de Jogo](fluxograma/) | Do fluxograma ao código: vencedor da partida e se houve goleada | Fluxograma, condicionais |
+| 🛠️ [Sistema de Chamados de Suporte Técnico](programa%20de%20suporte%20t%C3%A9cnico/) | Login, registro de chamados e resumo por tipo e prioridade | `faca` / `enquanto`, `escolha` / `caso`, contadores |
+| 🛠️ [Matriz 4x4 — Menu Interativo](matriz/) | Preenche uma matriz 4x4 e oferece 6 operações sobre ela | Matrizes, laços aninhados |
+| ⭐ [Help Desk v2 em Java](helpdesk-java/) | Nova versão do sistema de chamados, com testes e integração contínua | Java, camadas, JUnit, GitHub Actions |
+
+🛠️ Programas revisados em dezembro de 2026. O README de cada um tem a seção **O que foi corrigido**, com o antes e o depois e um link para a versão original.
+
 ## Tecnologias e Ferramentas
 
 - **Portugol Studio**
 - Pseudocódigo em Português (Portugol)
 - Lógica de Programação e Algoritmos
+- Java, Maven, JUnit e GitHub Actions (Help Desk v2)
 
 ## Como Executar os Programas
 
-1. Baixe e instale o [Portugol Studio](https://portugol.dev/)
+1. Baixe e instale o [Portugol Studio](https://univali-lite.github.io/Portugol-Studio/) (ou use a versão on-line, o [Portugol Webstudio](https://portugol.dev/))
 2. Clone este repositório ou baixe a pasta desejada
 3. Abra os arquivos `.por` diretamente no Portugol Studio
-4. Execute (F5)
+4. Clique no botão ▶ **Executar**, o triângulo verde na barra à esquerda
+
+O Help Desk v2 é em Java: as instruções estão no [README da pasta helpdesk-java](helpdesk-java/).
 
 ## Objetivo do Repositório
 
@@ -56,4 +75,4 @@ Fique à vontade para entrar em contato!
 **Autor:** Mauricio Sangaletti  
 **Curso:** Técnico em Desenvolvimento de Sistemas – SESI SENAI Concórdia  
 **Disciplina:** Lógica de Programação – 1º Semestre  
-**Atualizado em:** Abril/2026
+**Atualizado em:** Dezembro/2026
