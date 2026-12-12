@@ -21,7 +21,7 @@ A estrutura lógica do sistema foi construída seguindo rigorosamente o diagrama
 
 1. Faça o download e instale o [Portugol Studio](https://univali-lite.github.io/Portugol-Studio/).
 2. Faça o clone deste repositório ou baixe o arquivo `.por`.
-3. Abra o arquivo no Portugol Studio e clique em **Executar** (ou pressione Shift + F6).
+3. Abra o arquivo no Portugol Studio e clique em **Executar**, o triângulo verde ▶ na barra à esquerda.
 4. Interaja com o programa através do console, inserindo os nomes dos times e os gols.
 
 ---
