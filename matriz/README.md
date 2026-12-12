@@ -43,7 +43,7 @@ Matrizes (ou arrays bidimensionais) são estruturas de dados que armazenam valor
 // Declaração de uma matriz 4x4 de inteiros
 inteiro numeros[4][4]
 
-// Acesso ao elemento da linha 2, coluna 3
+// Acesso ao elemento da 2ª linha e 3ª coluna (os índices começam em 0)
 numeros[1][2] = 42
 ```
 
@@ -67,62 +67,37 @@ Trabalhar com matrizes exige laços de repetição **aninhados** — um `para` d
 
 ## 🖼️ Capturas de Tela
 
-Imagem 1:
-<img width="1366" height="768" alt="Captura de tela 2026-06-10 102134" src="https://github.com/user-attachments/assets/be5a5efa-1b9c-4039-b30f-c7cd40603e43" />
+> As capturas são da versão original, de junho de 2026, anterior às correções descritas mais abaixo em **🛠️ O que foi corrigido**. Na opção 2, por exemplo, a versão atual mostra a soma total uma única vez.
 
-<br>
+**Imagem 1 — Preenchimento da matriz**
 
-<!-- Adicione aqui a imagem mostrando o programa solicitando os 16 valores ao usuário -->
-<!-- Exemplo: ![Preenchimento](./screenshots/01_preenchimento.png) -->
+<img width="1366" height="768" alt="Programa pedindo os 16 números da matriz" src="https://github.com/user-attachments/assets/be5a5efa-1b9c-4039-b30f-c7cd40603e43" />
 
 > 💬 *("Programa em execução! A primeira ação é fornecer ao programa 16 números para completar a matriz 4x4.")*
 
-</details>
-
 ---
 
-Imagem 2:
-<img width="1366" height="768" alt="Captura de tela 2026-06-10 102913" src="https://github.com/user-attachments/assets/7a4262a3-6dd3-48bf-b3fc-d7c115dd386e" />
+**Imagem 2 — Menu de opções**
 
-<br>
-
-<!-- Adicione aqui a imagem do menu com as 7 opções listadas -->
-<!-- Exemplo: ![Menu](./screenshots/02_menu.png) -->
+<img width="1366" height="768" alt="Menu com as 7 opções do programa" src="https://github.com/user-attachments/assets/7a4262a3-6dd3-48bf-b3fc-d7c115dd386e" />
 
 > 💬 *("Menu de opções, onde o usuário poderá interagir com o programa e manipular a matriz.")*
 
-</details>
-
 ---
 
-Imagem 3
-<img width="1366" height="768" alt="Captura de tela 2026-06-10 103325" src="https://github.com/user-attachments/assets/5a1903db-0a7b-4ebc-988a-c59047ac81fc" />
+**Imagem 3 — Opção 2 em execução**
 
-
-<br>
-
-<!-- Adicione aqui a imagem de uma das opções sendo executada e mostrando resultado -->
-<!-- Exemplo: ![Execução](./screenshots/03_execucao_opcao2.png) -->
+<img width="1366" height="768" alt="Resultado da opção 2: soma dos quadrados da primeira coluna" src="https://github.com/user-attachments/assets/5a1903db-0a7b-4ebc-988a-c59047ac81fc" />
 
 > 💬 *("Interação com a opção 2 do menu do programa.")*
 
-</details>
-
 ---
 
-Imagem 4
-<img width="1366" height="768" alt="Captura de tela 2026-06-10 103943" src="https://github.com/user-attachments/assets/d06c4871-2589-4d05-9df6-091a02ec8e1d" />
->
-<summary><strong>📸 Screenshot 4 — Substituição de Negativos / Resultado Final</strong></summary>
+**Imagem 4 — Substituição de negativos**
 
-<br>
-
-<!-- Adicione aqui a imagem da opção 6 ou da matriz após alguma modificação -->
-<!-- Exemplo: ![Resultado](./screenshots/04_negativos_substituidos.png) -->
+<img width="1366" height="768" alt="Resultado da opção 6: negativos substituídos por zero" src="https://github.com/user-attachments/assets/d06c4871-2589-4d05-9df6-091a02ec8e1d" />
 
 > 💬 *("Substituição de números negativos por zero na matriz.")*
-
-</details>
 
 ---
 
@@ -139,10 +114,10 @@ Imagem 4
 │
 └── 🔷 Casos do Menu (escolha/caso)
     ├── caso 1 → Impressão em grade
-    ├── caso 2 → Quadrado dos elementos da col. 0
-    ├── caso 3 → Soma da linha 2
+    ├── caso 2 → Soma dos quadrados da col. 0 (total exibido uma vez)
+    ├── caso 3 → Soma da linha 2 (parcial a cada passo + total no fim)
     ├── caso 4 → Contagem de ímpares (módulo 2 != 0)
-    ├── caso 5 → Soma de valores pares (módulo 2 == 0)
+    ├── caso 5 → Soma das posições de índice par (linha e coluna pares)
     ├── caso 6 → Substituição de negativos + flag booleana
     └── caso 7 → Saída controlada
 ```
@@ -153,8 +128,25 @@ Imagem 4
 
 - **Flag booleana na opção 6:** uso de `logico houve_substituicao` para diferenciar entre "encontrou e substituiu" e "não havia negativos" — feedback preciso ao usuário.
 - **Laço assimétrico na opção 2:** `coluna < 1` restringe o percurso apenas à primeira coluna sem hardcodar o índice nos cálculos.
-- **Impressão incremental na opção 3:** exibe cada elemento e o acumulador a cada iteração, tornando o raciocínio do loop visível.
+- **Impressão incremental na opção 3:** exibe cada elemento e a soma parcial a cada iteração, tornando o raciocínio do loop visível, e mostra a soma total uma única vez, depois do laço.
+- **Filtro pela posição na opção 5:** a condição `linha % 2 == 0 e coluna % 2 == 0` testa os índices, e não o valor guardado na posição.
 - **`limpa()` estratégico:** usado após cada valor inserido e ao retornar ao menu, mantendo o terminal legível durante toda a execução.
+
+---
+
+## 🛠️ O que foi corrigido
+
+Uma revisão do código encontrou diferenças entre o que o programa mostrava e o que o enunciado pede. A versão original continua disponível [neste link](https://github.com/sangaletti35-ops/Estudos-Portugol/blob/c738d07d950983d72e997fb6f8a6ac18f4cf5b5d/matriz/%20matriz.por).
+
+| Onde | Antes | Agora |
+|---|---|---|
+| Opção 2 | `SOMA TOTAL` aparecia 4 vezes, uma por linha, com valores parciais | `SOMA TOTAL` aparece uma vez, depois do laço, com o valor final |
+| Opção 3 | Cada elemento vinha seguido de `SOMA TOTAL` com um valor parcial | Cada elemento vem seguido da `Soma parcial`, e o total aparece uma vez no fim |
+| Opção 5 | Somava os **valores** pares (com os números de 1 a 16, dava 72), mas o enunciado pede os valores das **posições** de índice par | Soma as posições com linha e coluna pares (`[0][0]`, `[0][2]`, `[2][0]` e `[2][2]`) e mostra cada uma (com os números de 1 a 16, dá 24) |
+| Textos | "Informe o1º número para preencher a matriz matriz", acento solto (`´`) nos títulos das opções 5 e 6, espaço sobrando no começo das linhas da opção 4 e aviso de opção inválida sem quebra de linha | Textos revisados |
+| Arquivo | Nome com espaço no começo (` matriz.por`) | `matriz4x4.por`, o nome que este README já usava |
+
+> ⚠️ As correções foram revisadas linha a linha, mas é bom executar o programa no Portugol Studio para confirmar: o arquivo não foi executado depois da revisão.
 
 ---
 
@@ -165,6 +157,25 @@ Imagem 4
 3. Abra o arquivo `matriz4x4.por` no Portugol Studio
 4. Pressione **▶ Executar** e preencha os 16 valores solicitados
 5. Explore as opções do menu!
+
+### ✅ Teste rápido
+
+Preencha a matriz com os números de 1 a 16, na ordem em que o programa pede. A opção 1 deve mostrar:
+
+```
+[1] [2] [3] [4]
+[5] [6] [7] [8]
+[9] [10] [11] [12]
+[13] [14] [15] [16]
+```
+
+| Opção | Resultado esperado | Conta |
+|:---:|---|---|
+| `2` | `SOMA TOTAL: [ 276 ]` | 1² + 5² + 9² + 13² = 1 + 25 + 81 + 169 |
+| `3` | `SOMA TOTAL: [ 42 ]` | 9 + 10 + 11 + 12 |
+| `4` | `O total de números ímpares encontrados: [ 8 ]` | 1, 3, 5, 7, 9, 11, 13 e 15 |
+| `5` | `SOMA TOTAL: [ 24 ]` | `[0][0]` + `[0][2]` + `[2][0]` + `[2][2]` = 1 + 3 + 9 + 11 |
+| `6` | Aviso de que não há negativos | Repita o teste digitando alguns números negativos para ver a substituição |
 
 ---
 
